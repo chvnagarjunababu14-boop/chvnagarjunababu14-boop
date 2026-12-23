@@ -6,7 +6,7 @@
     "name": "StarLord",
     "avatar_url": "https://avatars.githubusercontent.com/u/240295208?v=4",
     "followers": 3,
-    "public_repos": 8
+    "public_repos": 9
   },
   "featuredRepositories": [
     {
@@ -43,6 +43,14 @@
     }
   ],
   "publicRepositories": [
+    {
+      "name": "CMS",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "updated_at": "2026-12-23T01:46:07Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/CMS"
+    },
     {
       "name": "QuantumShield-India",
       "description": null,
@@ -103,7 +111,7 @@
   "languages": [
     [
       "TypeScript",
-      3774115
+      4190866
     ],
     [
       "Kotlin",
@@ -123,11 +131,11 @@
     ],
     [
       "JavaScript",
-      53883
+      58553
     ],
     [
       "CSS",
-      34934
+      41448
     ],
     [
       "Java",
@@ -135,7 +143,7 @@
     ],
     [
       "HTML",
-      14342
+      15400
     ],
     [
       "Batchfile",

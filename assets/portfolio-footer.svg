@@ -3,7 +3,7 @@
 <rect x="0.75" y="20" width="4" height="60" rx="2" fill="#C58E6A"/>
 <text x="36" y="38" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#C58E6A">REPOSITORIES</text>
 <text x="36" y="70" font-family="Georgia,serif" font-size="24" fill="#F1EBDD">Browse all public work</text>
-<text x="340" y="70" font-family="Arial,sans-serif" font-size="14" fill="#9AAB98">4 featured · 7 public</text>
+<text x="340" y="70" font-family="Arial,sans-serif" font-size="14" fill="#9AAB98">4 featured · 8 public</text>
 <circle cx="1136" cy="50" r="22" fill="none" stroke="#7FA88A" stroke-opacity=".5"/>
 <path d="M1126 50H1144M1136 42L1146 50 1136 58" fill="none" stroke="#D7BD78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
