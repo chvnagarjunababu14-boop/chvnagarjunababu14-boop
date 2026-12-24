@@ -20,9 +20,9 @@
     {
       "name": "Knox",
       "description": null,
-      "language": "TypeScript",
+      "language": "Rust",
       "stars": 0,
-      "updated_at": "2026-11-01T07:29:26Z",
+      "updated_at": "2026-12-23T12:31:10Z",
       "url": "https://github.com/chvnagarjunababu14-boop/Knox"
     },
     {
@@ -44,6 +44,14 @@
   ],
   "publicRepositories": [
     {
+      "name": "Knox",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "updated_at": "2026-12-23T12:31:10Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Knox"
+    },
+    {
       "name": "CMS",
       "description": null,
       "language": "TypeScript",
@@ -58,14 +66,6 @@
       "stars": 1,
       "updated_at": "2026-11-20T14:53:19Z",
       "url": "https://github.com/chvnagarjunababu14-boop/QuantumShield-India"
-    },
-    {
-      "name": "Knox",
-      "description": null,
-      "language": "TypeScript",
-      "stars": 0,
-      "updated_at": "2026-11-01T07:29:26Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Knox"
     },
     {
       "name": "Store-Point",
@@ -111,7 +111,11 @@
   "languages": [
     [
       "TypeScript",
-      4190866
+      4610141
+    ],
+    [
+      "Rust",
+      2059847
     ],
     [
       "Kotlin",
@@ -119,11 +123,11 @@
     ],
     [
       "Python",
-      560475
+      568940
     ],
     [
-      "Rust",
-      549800
+      "HTML",
+      95529
     ],
     [
       "PLpgSQL",
@@ -135,15 +139,15 @@
     ],
     [
       "CSS",
-      41448
+      47821
     ],
     [
       "Java",
       31282
     ],
     [
-      "HTML",
-      15400
+      "Dockerfile",
+      739
     ],
     [
       "Batchfile",

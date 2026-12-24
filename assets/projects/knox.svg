@@ -10,9 +10,9 @@
 <text x="48" y="42" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#7FA88A">RUST / TAURI  ·  SELECTED WORK</text>
 <text x="48" y="108" font-family="Georgia,Times New Roman,serif" font-size="40" font-weight="700" fill="#F1EBDD">Knox</text>
 <text x="48" y="140" font-family="Arial,sans-serif" font-size="18" fill="#B7C2B6"><tspan x="48" dy="0">Rust knowledge graph that preserves</tspan><tspan x="48" dy="22">project decisions and context for AI</tspan><tspan x="48" dy="22">coding agents.</tspan></text>
-<rect x="48" y="214" width="141" height="30" rx="15" fill="#7FA88A" fill-opacity=".14" stroke="#7FA88A" stroke-opacity=".5"/>
+<rect x="48" y="214" width="141" height="30" rx="15" fill="#C98260" fill-opacity=".14" stroke="#C98260" stroke-opacity=".5"/>
 <text x="118.5" y="234" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#EDE7D8">Rust / Tauri</text>
-<text x="48" y="272" font-family="Consolas,monospace" font-size="13" fill="#9AAB98">★ 0  ·  2026-11-01</text>
-<g transform="translate(700 164)"><g stroke="#7FA88A" stroke-width="3.4" fill="none"><path d="M-74-44L0-74 72-34 60 48 0 76-68 40Z"/><path d="M-74-44L-16 0 72-34M-16 0L60 48M-16 0L0 76"/></g><circle cx="-16" cy="0" r="16" fill="#7FA88A" stroke="#EDE7D8" stroke-width="1.8"/></g>
+<text x="48" y="272" font-family="Consolas,monospace" font-size="13" fill="#9AAB98">★ 0  ·  2026-12-23</text>
+<g transform="translate(700 164)"><g stroke="#7FA88A" stroke-width="3.4" fill="none"><path d="M-74-44L0-74 72-34 60 48 0 76-68 40Z"/><path d="M-74-44L-16 0 72-34M-16 0L60 48M-16 0L0 76"/></g><circle cx="-16" cy="0" r="16" fill="#C98260" stroke="#EDE7D8" stroke-width="1.8"/></g>
 <text x="852" y="272" text-anchor="end" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4" fill="#7FA88A">VIEW PROJECT ↗</text>
 </svg>
