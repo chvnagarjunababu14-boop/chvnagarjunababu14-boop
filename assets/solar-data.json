@@ -6,7 +6,7 @@
     "name": "StarLord",
     "avatar_url": "https://avatars.githubusercontent.com/u/240295208?v=4",
     "followers": 3,
-    "public_repos": 9
+    "public_repos": 10
   },
   "featuredRepositories": [
     {
@@ -43,6 +43,14 @@
     }
   ],
   "publicRepositories": [
+    {
+      "name": "Socratic-BookTale",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "updated_at": "2026-12-25T03:49:33Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Socratic-BookTale"
+    },
     {
       "name": "Knox",
       "description": null,
@@ -111,7 +119,7 @@
   "languages": [
     [
       "TypeScript",
-      4610141
+      5064926
     ],
     [
       "Rust",
@@ -126,8 +134,12 @@
       568940
     ],
     [
+      "CSS",
+      120848
+    ],
+    [
       "HTML",
-      95529
+      96857
     ],
     [
       "PLpgSQL",
@@ -135,11 +147,7 @@
     ],
     [
       "JavaScript",
-      58553
-    ],
-    [
-      "CSS",
-      47821
+      59851
     ],
     [
       "Java",
