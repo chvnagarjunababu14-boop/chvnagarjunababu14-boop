@@ -44,12 +44,12 @@
   ],
   "publicRepositories": [
     {
-      "name": "Socratic-BookTale",
+      "name": "Shruti",
       "description": null,
       "language": "TypeScript",
       "stars": 0,
-      "updated_at": "2026-12-25T03:49:33Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Socratic-BookTale"
+      "updated_at": "2026-12-26T08:21:51Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Shruti"
     },
     {
       "name": "Knox",
@@ -119,7 +119,7 @@
   "languages": [
     [
       "TypeScript",
-      5064926
+      5761659
     ],
     [
       "Rust",
@@ -131,15 +131,15 @@
     ],
     [
       "Python",
-      568940
+      569828
     ],
     [
       "CSS",
-      120848
+      193024
     ],
     [
       "HTML",
-      96857
+      98341
     ],
     [
       "PLpgSQL",
