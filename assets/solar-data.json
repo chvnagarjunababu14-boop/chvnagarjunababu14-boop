@@ -6,7 +6,7 @@
     "name": "StarLord",
     "avatar_url": "https://avatars.githubusercontent.com/u/240295208?v=4",
     "followers": 3,
-    "public_repos": 10
+    "public_repos": 11
   },
   "featuredRepositories": [
     {
@@ -43,6 +43,14 @@
     }
   ],
   "publicRepositories": [
+    {
+      "name": "Ardino-Space",
+      "description": null,
+      "language": null,
+      "stars": 0,
+      "updated_at": "2026-12-29T07:09:46Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Ardino-Space"
+    },
     {
       "name": "Shruti",
       "description": null,
@@ -119,7 +127,7 @@
   "languages": [
     [
       "TypeScript",
-      6340163
+      6567761
     ],
     [
       "Rust",
@@ -135,7 +143,7 @@
     ],
     [
       "CSS",
-      236162
+      267752
     ],
     [
       "HTML",
