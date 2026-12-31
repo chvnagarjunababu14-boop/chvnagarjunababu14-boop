@@ -46,9 +46,9 @@
     {
       "name": "Ardino-Space",
       "description": null,
-      "language": null,
+      "language": "JavaScript",
       "stars": 0,
-      "updated_at": "2026-12-29T07:09:46Z",
+      "updated_at": "2026-12-30T16:03:16Z",
       "url": "https://github.com/chvnagarjunababu14-boop/Ardino-Space"
     },
     {
@@ -143,19 +143,19 @@
     ],
     [
       "CSS",
-      267752
+      287424
+    ],
+    [
+      "JavaScript",
+      189411
     ],
     [
       "HTML",
-      98341
+      98857
     ],
     [
       "PLpgSQL",
       90376
-    ],
-    [
-      "JavaScript",
-      64204
     ],
     [
       "Java",
