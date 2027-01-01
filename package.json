@@ -5,7 +5,7 @@
   "scripts": {
     "generate": "node scripts/generate.js",
     "animate": "python -B scripts/animate_cedar.py",
-    "build": "npm run generate && npm run animate"
+    "build": "npm run generate"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

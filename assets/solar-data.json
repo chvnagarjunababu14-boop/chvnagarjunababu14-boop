@@ -1,6 +1,6 @@
 {
   "username": "chvnagarjunababu14-boop",
-  "theme": "cedar-stone",
+  "theme": "text-first",
   "profile": {
     "login": "chvnagarjunababu14-boop",
     "name": "StarLord",
@@ -52,44 +52,12 @@
       "url": "https://github.com/chvnagarjunababu14-boop/Ardino-Space"
     },
     {
-      "name": "Shruti",
-      "description": null,
-      "language": "TypeScript",
-      "stars": 0,
-      "updated_at": "2026-12-26T08:21:51Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Shruti"
-    },
-    {
-      "name": "Knox",
-      "description": null,
-      "language": "Rust",
-      "stars": 0,
-      "updated_at": "2026-12-23T12:31:10Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Knox"
-    },
-    {
       "name": "CMS",
       "description": null,
       "language": "TypeScript",
       "stars": 0,
       "updated_at": "2026-12-23T01:46:07Z",
       "url": "https://github.com/chvnagarjunababu14-boop/CMS"
-    },
-    {
-      "name": "QuantumShield-India",
-      "description": null,
-      "language": "TypeScript",
-      "stars": 1,
-      "updated_at": "2026-11-20T14:53:19Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/QuantumShield-India"
-    },
-    {
-      "name": "Store-Point",
-      "description": null,
-      "language": "TypeScript",
-      "stars": 0,
-      "updated_at": "2026-10-30T06:02:25Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Store-Point"
     },
     {
       "name": "devcatalyst-community-crm",
@@ -100,12 +68,12 @@
       "url": "https://github.com/chvnagarjunababu14-boop/devcatalyst-community-crm"
     },
     {
-      "name": "SafeHer",
-      "description": "SafeHer — a privacy-first Android personal safety app built with Kotlin and Jetpack Compose.",
-      "language": "Kotlin",
-      "stars": 3,
-      "updated_at": "2026-10-29T11:00:40Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/SafeHer"
+      "name": "Feed-Hyderabad-",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "updated_at": "2026-10-10T09:28:27Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Feed-Hyderabad-"
     },
     {
       "name": "Fresh-Circle",
@@ -116,12 +84,44 @@
       "url": "https://github.com/chvnagarjunababu14-boop/Fresh-Circle"
     },
     {
-      "name": "Feed-Hyderabad-",
+      "name": "Knox",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "updated_at": "2026-12-23T12:31:10Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Knox"
+    },
+    {
+      "name": "QuantumShield-India",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 1,
+      "updated_at": "2026-11-20T14:53:19Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/QuantumShield-India"
+    },
+    {
+      "name": "SafeHer",
+      "description": "SafeHer — a privacy-first Android personal safety app built with Kotlin and Jetpack Compose.",
+      "language": "Kotlin",
+      "stars": 3,
+      "updated_at": "2026-10-29T11:00:40Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/SafeHer"
+    },
+    {
+      "name": "Shruti",
       "description": null,
       "language": "TypeScript",
       "stars": 0,
-      "updated_at": "2026-10-10T09:28:27Z",
-      "url": "https://github.com/chvnagarjunababu14-boop/Feed-Hyderabad-"
+      "updated_at": "2026-12-26T08:21:51Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Shruti"
+    },
+    {
+      "name": "Store-Point",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "updated_at": "2026-10-30T06:02:25Z",
+      "url": "https://github.com/chvnagarjunababu14-boop/Store-Point"
     }
   ],
   "languages": [
