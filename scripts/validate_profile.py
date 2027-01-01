@@ -12,6 +12,7 @@ from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "starlord"
+ART = ASSETS / "ice"
 
 
 class ProfileMarkup(HTMLParser):
@@ -39,15 +40,15 @@ class ProfileMarkup(HTMLParser):
 
 
 def validate_scene(picture, name):
-    still = ASSETS / f"{name}.webp"
-    motion = ASSETS / f"{name}-motion.webp"
+    still = ART / f"{name}.webp"
+    motion = ART / f"{name}-motion.webp"
     image_tag = picture.get("img", {})
     source_tag = picture.get("source", {})
-    if image_tag.get("src") != f"./assets/starlord/{still.name}" or "alt" not in image_tag:
+    if image_tag.get("src") != f"./assets/starlord/ice/{still.name}":
         raise ValueError(f"{name}: missing still fallback or alt attribute.")
-    if name in {"hero", "orbit"} and not image_tag["alt"].strip():
+    if not image_tag.get("alt", "").strip():
         raise ValueError(f"{name}: descriptive alt text is required.")
-    if source_tag.get("srcset") != f"./assets/starlord/{motion.name}" or (
+    if source_tag.get("srcset") != f"./assets/starlord/ice/{motion.name}" or (
         source_tag.get("media") != "(prefers-reduced-motion: no-preference)"
     ):
         raise ValueError(f"{name}: motion must be limited to readers who allow it.")
@@ -65,17 +66,22 @@ def validate_scene(picture, name):
 
 def main():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    if re.findall(r"^## (.+)$", readme, re.MULTILINE) != ["About", "Toolkit", "GitHub activity"]:
-        raise ValueError("Expected the About, Toolkit and GitHub activity sections.")
+    if re.findall(r"^## (.+)$", readme, re.MULTILINE) != ["About", "Projects", "Contributions", "Languages"]:
+        raise ValueError("Expected the About, Projects, Contributions, and Languages sections.")
+    projects = json.loads((ROOT / "scripts" / "showcase_projects.json").read_text(encoding="utf-8"))
+    scenes = ["hero", *(project["slug"] for project in projects), "activity"]
     parser = ProfileMarkup()
     parser.feed(readme)
-    if len(parser.pictures) != 3:
-        raise ValueError("Expected a hero, orbit artwork and footer.")
-    for picture, name in zip(parser.pictures, ("hero", "orbit", "footer")):
+    if len(parser.pictures) != len(scenes):
+        raise ValueError("Expected the hero, illustrated project cards, and contribution chart.")
+    for picture, name in zip(parser.pictures, scenes):
         validate_scene(picture, name)
-    if len(parser.stills) != 1 or parser.stills[0].get("src") != "./assets/starlord/activity.webp":
-        raise ValueError("Expected the standalone activity chart.")
-    with Image.open(ASSETS / "activity.webp") as chart:
+    for project in projects:
+        if f'https://github.com/chvnagarjunababu14-boop/{project["repository"]}"' not in readme:
+            raise ValueError(f'Missing project link for {project["name"]}.')
+    if len(parser.stills) != 1 or parser.stills[0].get("src") != "./assets/starlord/ice/languages.webp":
+        raise ValueError("Expected the standalone languages chart.")
+    with Image.open(ART / "languages.webp") as chart:
         chart.verify()
 
     snapshot = json.loads((ASSETS / "orbit-data.json").read_text(encoding="utf-8"))
@@ -87,7 +93,7 @@ def main():
     total = sum(day["count"] for day in activity)
     if f"**{total} contributions**" not in readme:
         raise ValueError("The README summary differs from the chart data.")
-    print("Profile validation passed: three animated scenes with still fallbacks and 90 activity days.")
+    print(f"Profile validation passed: {len(scenes)} animations with still fallbacks and 90 activity days.")
 
 
 if __name__ == "__main__":

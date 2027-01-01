@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "safeher",
+    "name": "SafeHer",
+    "summary": ["Android safety app"],
+    "repository": "SafeHer"
+  },
+  {
+    "slug": "knox",
+    "name": "Knox",
+    "summary": ["Knowledge graph", "for coding agents"],
+    "repository": "Knox",
+    "demo_art": "knox-demo.webp"
+  },
+  {
+    "slug": "storepoint",
+    "name": "StorePoint",
+    "summary": ["Offline-first retail POS"],
+    "repository": "Store-Point"
+  },
+  {
+    "slug": "devcatalyst",
+    "name": "DevCatalyst CRM",
+    "summary": ["Community management", "platform"],
+    "repository": "devcatalyst-community-crm"
+  }
+]

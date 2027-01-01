@@ -3,13 +3,14 @@ on:
   push:
     paths:
       - 'scripts/generate.js'
-      - 'scripts/animate_hero.py'
+      - 'scripts/render_showcase.py'
       - 'scripts/validate_profile.py'
       - 'scripts/fetch_orbit_data.py'
-      - 'scripts/render_orbit_profile.py'
-      - 'assets/starlord/hero.webp'
-      - 'assets/starlord/footer.webp'
-      - 'assets/starlord/orbit-avatar.webp'
+      - 'scripts/render_profile_stats.py'
+      - 'scripts/showcase_projects.json'
+      - 'assets/starlord/ice/hero.webp'
+      - 'assets/starlord/ice/project-atlas.webp'
+      - 'assets/starlord/ice/*-demo.webp'
       - 'assets/starlord/orbit-data.json'
       - 'package.json'
       - '.github/workflows/update-profile.yml'
@@ -48,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/starlord/*-motion.webp assets/starlord/orbit.webp assets/starlord/activity.webp assets/starlord/orbit-data.json
+          git add README.md assets/starlord/ice/ assets/starlord/orbit-data.json
           if git diff --cached --quiet; then
             exit 0
           fi
