@@ -11,9 +11,20 @@ I build Android apps, developer tools, and web platforms.
 
 ## Toolkit
 
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/starlord/orbit-motion.webp">
+  <img src="./assets/starlord/orbit.webp" width="100%" alt="StarLord's most-used languages orbiting the avatar, ranked by measured code bytes in public projects.">
+</picture>
+
 - **Android** · Kotlin
 - **Desktop tools** · Rust, Tauri
 - **Web** · TypeScript, PostgreSQL
+
+## GitHub activity
+
+**273 contributions** in the 90 completed UTC days from 2026-10-03 to 2026-12-31, as shown on my public GitHub profile.
+
+<img src="./assets/starlord/activity.webp" width="100%" alt="Daily contribution trend line and calendar heatmap for those 90 days.">
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/starlord/footer-motion.webp">

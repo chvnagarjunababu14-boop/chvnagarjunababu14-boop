@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "refresh": "python scripts/fetch_orbit_data.py",
     "generate": "node scripts/generate.js",
     "animate": "python scripts/animate_hero.py",
-    "build": "npm run generate && npm run animate"
+    "build": "npm run generate && npm run animate && python scripts/render_orbit_profile.py"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
