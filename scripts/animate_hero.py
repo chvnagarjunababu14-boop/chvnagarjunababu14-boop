@@ -1,80 +1,117 @@
 #!/usr/bin/env python3
-"""Render the StarLord banner and footer as lightweight animated WebP images."""
+"""Clear vertical falling leaves + gentle grove sway for Cedar & Stone."""
+from __future__ import annotations
 
-from math import cos, pi, sin
+import math
+import re
+from io import BytesIO
 from pathlib import Path
-from random import Random
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SVG_PATH = ROOT / "assets" / "profile-universe.svg"
+GIF_PATH = ROOT / "assets" / "profile-universe.gif"
+FRAME_COUNT = 48
+FRAME_DURATION_MS = 90
+WIDTH, HEIGHT = 1200, 480
+COLORS = 192
+FALL_TRAVEL = 560
+
+SWAY_RE = re.compile(
+    r'<g data-leaf="([^"]+)" data-px="([^"]+)" data-py="([^"]+)" transform="rotate\([^"]+\)">'
+)
+FALL_RE = re.compile(
+    r'<g data-fall="1" data-x0="([^"]+)" data-y0="([^"]+)" data-rot0="([^"]+)" '
+    r'data-scale="([^"]+)" data-phase="([^"]+)" data-drift="([^"]+)" data-spin="([^"]+)" '
+    r'opacity="[^"]*" transform="[^"]*">'
+)
+SWAY = {
+    "sage": (2.4, 0.0),
+    "copper": (-2.9, 0.35),
+    "gold": (2.1, 1.1),
+    "moss": (-2.5, 1.7),
+}
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets" / "starlord"
-FRAME_COUNT = 42
-FRAME_DURATION_MS = 150
-VIOLET = (166, 116, 218)
-
-# Hero particles stay to the right of the wordmark.
-rng = Random(17)
-DUST = [
-    (rng.uniform(0.53, 0.98), rng.uniform(0.12, 0.85), rng.random())
-    for _ in range(22)
-]
+def fall_opacity(p: float) -> float:
+    if p < 0.12:
+        return max(0.0, p / 0.12)
+    if p > 0.88:
+        return max(0.0, (1.0 - p) / 0.12)
+    return 1.0
 
 
-def render_scene(name: str, glow_center: tuple[float, float]) -> None:
-    with Image.open(ASSETS / f"{name}.webp") as still:
-        artwork = still.convert("RGB")
-    width, height = artwork.size
-    glow_mask = Image.new("L", artwork.size)
-    x = width * glow_center[0]
-    y = height * glow_center[1]
-    rx, ry = width * 0.14, height * 0.31
-    ImageDraw.Draw(glow_mask).ellipse((x - rx, y - ry, x + rx, y + ry), fill=135)
-    glow_mask = glow_mask.filter(ImageFilter.GaussianBlur(height * 0.18))
-    glow_color = Image.new("RGB", artwork.size, VIOLET)
-    illuminated = ImageChops.screen(artwork, glow_color)
+def animated_svg(base: str, frame_index: int) -> str:
+    phase = 2 * math.pi * frame_index / FRAME_COUNT
 
-    frames = []
-    for index in range(FRAME_COUNT):
-        phase = index / FRAME_COUNT
-        angle = 2 * pi * phase
-        # The glow breathes over a full cycle while the typography stays fixed.
-        mask = glow_mask
-        strength = 0.055 + 0.24 * (1 - cos(angle)) / 2
-        if name == "footer":
-            mask = Image.new("L", artwork.size)
-            mask.paste(glow_mask, (round(width * 0.08 * sin(angle)), 0))
-            strength *= 2.2
-        mask = mask.point(lambda value: int(value * strength))
-        frame = Image.composite(illuminated, artwork, mask)
+    def sway(match: re.Match[str]) -> str:
+        name, px, py = match.group(1), match.group(2), match.group(3)
+        amp, offset = SWAY.get(name, (2.0, 0.0))
+        angle = amp * math.sin(phase + offset)
+        return (
+            f'<g data-leaf="{name}" data-px="{px}" data-py="{py}" '
+            f'transform="rotate({angle:.3f} {px} {py})">'
+        )
 
-        if name == "hero":
-            dust = ImageDraw.Draw(frame, "RGBA")
-            for x_fraction, y_fraction, offset in DUST:
-                drift = (phase + offset) % 1
-                x = width * (x_fraction + 0.012 * sin(2 * pi * drift))
-                y = height * (y_fraction - 0.15 * drift)
-                alpha = int(105 * sin(pi * drift) ** 2)
-                size = 1.8 if offset > 0.72 else 1
-                dust.ellipse((x - size, y - size, x + size, y + size), fill=(224, 197, 255, alpha))
+    def fall(match: re.Match[str]) -> str:
+        x0, y0, rot0, scale, leaf_phase, drift, spin = match.groups()
+        p = (frame_index / FRAME_COUNT + float(leaf_phase)) % 1
+        x = float(x0) + math.sin(p * math.pi * 2) * float(drift)
+        y = float(y0) + p * FALL_TRAVEL
+        rot = float(rot0) + p * float(spin)
+        op = 0.9 * fall_opacity(p)
+        return (
+            f'<g data-fall="1" data-x0="{x0}" data-y0="{y0}" data-rot0="{rot0}" '
+            f'data-scale="{scale}" data-phase="{leaf_phase}" data-drift="{drift}" '
+            f'data-spin="{spin}" opacity="{op:.3f}" '
+            f'transform="translate({x:.2f} {y:.2f}) rotate({rot:.2f}) scale({scale})">'
+        )
 
-        frames.append(frame)
+    svg = SWAY_RE.sub(sway, base)
+    return FALL_RE.sub(fall, svg)
 
-    target = ASSETS / f"{name}-motion.webp"
-    frames[0].save(
-        target,
-        format="WEBP",
+
+def render_frame(svg: str) -> Image.Image:
+    import cairosvg
+
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=WIDTH, output_height=HEIGHT)
+    with Image.open(BytesIO(png)) as image:
+        return image.convert("RGB")
+
+
+def main() -> None:
+    if not SVG_PATH.is_file():
+        raise FileNotFoundError(f"Static fallback hero is missing: {SVG_PATH}")
+    original = SVG_PATH.read_text(encoding="utf-8")
+    if 'data-leaf="' not in original or 'data-fall="' not in original:
+        raise RuntimeError("Hero SVG is missing leaf sway or falling-leaf markers.")
+
+    frames = [render_frame(animated_svg(original, i)) for i in range(FRAME_COUNT)]
+    thumbnails = [frame.resize((200, 80), Image.Resampling.LANCZOS) for frame in frames]
+    contact_sheet = Image.new("RGB", (200 * 8, 80 * 6))
+    for index, thumbnail in enumerate(thumbnails):
+        contact_sheet.paste(thumbnail, ((index % 8) * 200, (index // 8) * 80))
+    palette = contact_sheet.quantize(colors=COLORS, method=Image.Quantize.FASTOCTREE)
+    indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
+
+    GIF_PATH.parent.mkdir(parents=True, exist_ok=True)
+    indexed[0].save(
+        GIF_PATH,
+        format="GIF",
         save_all=True,
-        append_images=frames[1:],
+        append_images=indexed[1:],
         duration=FRAME_DURATION_MS,
         loop=0,
-        quality=84,
-        method=4,
+        disposal=2,
+        optimize=True,
     )
-    with Image.open(target) as animation:
-        print(f"{target.name}: {width}x{height}, {animation.n_frames} frames, {target.stat().st_size // 1024} KiB")
+    size_kb = GIF_PATH.stat().st_size / 1024
+    print(
+        f"Falling-leaf GIF: {GIF_PATH.relative_to(ROOT)} "
+        f"({FRAME_COUNT} frames @ {FRAME_DURATION_MS}ms, {size_kb:.0f} KB)."
+    )
 
 
 if __name__ == "__main__":
-    render_scene("hero", (0.73, 0.44))
-    render_scene("footer", (0.82, 0.39))
+    main()
