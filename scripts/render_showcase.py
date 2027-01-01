@@ -13,7 +13,8 @@ ART = SCRIPTS.parent / "assets" / "starlord" / "ice"
 BLUE = (113, 218, 247)
 FRAME_COUNT = 40
 FRAME_DURATION = 150
-CARD_WIDTH, CARD_HEIGHT = 800, 318
+CARD_WIDTH, CARD_HEIGHT = 800, 248
+ARTWORK_Y_OFFSET = (318 - CARD_HEIGHT) // 2
 
 
 def write_motion(path, frames):
@@ -33,7 +34,10 @@ def write_motion(path, frames):
 
 def render_hero():
     with Image.open(ART / "hero.webp") as source:
-        hero = source.convert("RGB")
+        top = round(source.height * 0.025)
+        bottom = top + round(source.height * 0.75)
+        hero = source.crop((0, top, source.width, bottom)).convert("RGB")
+    hero.save(ART / "hero-compact.webp", quality=92, method=4)
     width, height = hero.size
     illuminated = ImageChops.screen(hero, Image.new("RGB", hero.size, BLUE))
     rng = Random(41)
@@ -56,7 +60,7 @@ def render_hero():
             opacity = round(176 * sin(pi * drift) ** 3)
             details.line((x - 3, y + 2, x + 2, y - 2), fill=(*BLUE, opacity), width=2)
         frames.append(frame)
-    write_motion(ART / "hero-motion.webp", frames)
+    write_motion(ART / "hero-compact-motion.webp", frames)
 
 
 def make_card(project, image):
@@ -67,12 +71,12 @@ def make_card(project, image):
     card.paste(graphic, (310, 0), mask.resize(graphic.size))
 
     draw = ImageDraw.Draw(card)
-    title = ImageFont.load_default(size=55)
-    summary = ImageFont.load_default(size=32)
+    title = ImageFont.load_default(size=51)
+    summary = ImageFont.load_default(size=30)
     draw.rounded_rectangle((2, 2, CARD_WIDTH - 3, CARD_HEIGHT - 3), radius=19, outline="#52606a", width=2)
-    draw.text((36, 64), project["name"], fill="#f2f8fb", font=title, stroke_width=1)
-    draw.line((38, 147, 116, 147), fill=BLUE, width=4)
-    draw.multiline_text((36, 173), "\n".join(project["summary"]), fill="#c9d8e1", font=summary, spacing=7)
+    draw.text((36, 43), project["name"], fill="#f2f8fb", font=title, stroke_width=1)
+    draw.line((38, 111, 102, 111), fill=BLUE, width=3)
+    draw.multiline_text((36, 131), "\n".join(project["summary"]), fill="#c9d8e1", font=summary, spacing=5)
     return card
 
 
@@ -87,19 +91,20 @@ def animate_card(slug, card):
                 ripple = (phase + offset) % 1
                 radius = 14 + 92 * ripple
                 alpha = round(196 * sin(pi * ripple) ** 1.4)
-                draw.ellipse((617 - radius, 157 - radius, 617 + radius, 157 + radius), outline=(*BLUE, alpha), width=3)
+                center_y = 157 - ARTWORK_Y_OFFSET
+                draw.ellipse((617 - radius, center_y - radius, 617 + radius, center_y + radius), outline=(*BLUE, alpha), width=3)
         elif slug == "knox":
             route = [(397, 76), (553, 155), (706, 241)]
             segment = int(phase * (len(route) - 1))
             t = phase * (len(route) - 1) - segment
             ax, ay = route[segment]
             bx, by = route[segment + 1]
-            x, y = ax + (bx - ax) * t, ay + (by - ay) * t
+            x, y = ax + (bx - ax) * t, ay + (by - ay) * t - ARTWORK_Y_OFFSET
             opacity = round(235 * sin(pi * phase) ** 0.65)
-            draw.line((ax, ay, x, y), fill=(*BLUE, opacity // 2), width=2)
+            draw.line((ax, ay - ARTWORK_Y_OFFSET, x, y), fill=(*BLUE, opacity // 2), width=2)
             draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(196, 244, 255, opacity))
         elif slug == "storepoint":
-            y = 179 + 63 * phase
+            y = 179 + 63 * phase - ARTWORK_Y_OFFSET
             alpha = round(224 * sin(pi * phase) ** 1.8)
             draw.line((475, y, 642, y + 8), fill=(*BLUE, alpha), width=3)
             draw.line((490, y + 4, 624, y + 11), fill=(*BLUE, alpha // 4), width=2)
@@ -107,7 +112,7 @@ def animate_card(slug, card):
             for row in range(3):
                 level = (1 + sin(2 * pi * (phase - row / 3))) / 2
                 alpha = round(200 * level ** 2)
-                x, y = 506 + row * 31, 207 - row * 32
+                x, y = 506 + row * 31, 207 - row * 32 - ARTWORK_Y_OFFSET
                 draw.rounded_rectangle((x, y, x + 70, y + 4), radius=2, fill=(*BLUE, alpha))
         frames.append(frame)
     return frames

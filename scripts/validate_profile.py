@@ -3,7 +3,6 @@
 
 import json
 import re
-from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -66,14 +65,14 @@ def validate_scene(picture, name):
 
 def main():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    if re.findall(r"^## (.+)$", readme, re.MULTILINE) != ["About", "Projects", "Contributions", "Languages"]:
-        raise ValueError("Expected the About, Projects, Contributions, and Languages sections.")
+    if re.findall(r"^## (.+)$", readme, re.MULTILINE) != ["About", "Projects", "Languages"]:
+        raise ValueError("Expected the About, Projects, and Languages sections.")
     projects = json.loads((ROOT / "scripts" / "showcase_projects.json").read_text(encoding="utf-8"))
-    scenes = ["hero", *(project["slug"] for project in projects), "activity"]
+    scenes = ["hero-compact", *(project["slug"] for project in projects)]
     parser = ProfileMarkup()
     parser.feed(readme)
     if len(parser.pictures) != len(scenes):
-        raise ValueError("Expected the hero, illustrated project cards, and contribution chart.")
+        raise ValueError("Expected the hero and illustrated project cards.")
     for picture, name in zip(parser.pictures, scenes):
         validate_scene(picture, name)
     for project in projects:
@@ -85,15 +84,14 @@ def main():
         chart.verify()
 
     snapshot = json.loads((ASSETS / "orbit-data.json").read_text(encoding="utf-8"))
-    activity = snapshot["activity"]
-    start = date.fromisoformat(activity[0]["date"])
-    expected = [(start + timedelta(days=index)).isoformat() for index in range(90)]
-    if [day["date"] for day in activity] != expected or any(day["count"] < 0 for day in activity):
-        raise ValueError("Expected 90 consecutive days of contribution counts.")
-    total = sum(day["count"] for day in activity)
-    if f"**{total} contributions**" not in readme:
-        raise ValueError("The README summary differs from the chart data.")
-    print(f"Profile validation passed: {len(scenes)} animations with still fallbacks and 90 activity days.")
+    total_bytes = snapshot["languageBytes"]
+    chart_alt = parser.stills[0].get("alt", "")
+    if total_bytes <= 0 or any(
+        f'{language["name"]} {language["bytes"] / total_bytes:.1%}' not in chart_alt
+        for language in snapshot["languages"]
+    ):
+        raise ValueError("The Languages chart needs an accessible summary matching the data.")
+    print(f"Profile validation passed: {len(scenes)} animations with still fallbacks and a Languages chart.")
 
 
 if __name__ == "__main__":
