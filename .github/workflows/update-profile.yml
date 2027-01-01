@@ -1,16 +1,14 @@
-name: Refresh Cedar & Stone Profile (Validated)
+name: Build StarLord Profile
 on:
   push:
     paths:
       - 'scripts/generate.js'
       - 'scripts/animate_hero.py'
-      - 'scripts/animate_hero_node.mjs'
       - 'scripts/validate_profile.py'
+      - 'assets/starlord/hero.webp'
+      - 'assets/starlord/footer.webp'
       - 'package.json'
-      - 'package-lock.json'
       - '.github/workflows/update-profile.yml'
-  schedule:
-    - cron: '17 4 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,29 +26,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Node animation dependencies
-        run: npm install --no-fund --no-audit
-      - name: Install Python validation dependencies
+      - name: Install animation and validation dependencies
         run: python -m pip install --disable-pip-version-check pillow
-      - name: Validate generator syntax
-        run: node --check scripts/generate.js
-      - name: Generate polished profile from public GitHub data
-        env:
-          GITHUB_USERNAME: chvnagarjunababu14-boop
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate.js
-      - name: Render gentle moving-leaves banner
-        run: node scripts/animate_hero_node.mjs
-      - name: Validate generated README and image assets
-        run: python3 scripts/validate_profile.py
-      - name: Commit refreshed profile
+      - name: Build profile and motion artwork
+        run: npm run build
+      - name: Validate generated profile
+        run: python scripts/validate_profile.py
+      - name: Commit generated profile
+        if: github.ref_name == github.event.repository.default_branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/ scripts/ package.json package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh cedar and stone profile"
+          git add README.md assets/starlord/*-motion.webp
+          if git diff --cached --quiet; then
+            exit 0
           fi
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git commit -m "chore: build StarLord profile"
+          git pull --rebase
+          git push

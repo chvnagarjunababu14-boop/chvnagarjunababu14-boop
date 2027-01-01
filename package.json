@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate.js",
-    "animate": "node scripts/animate_hero_node.mjs",
+    "animate": "python scripts/animate_hero.py",
     "build": "npm run generate && npm run animate"
   },
   "dependencies": {
