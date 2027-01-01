@@ -1,9 +1,12 @@
 <div align="center">
 
-<img src="./assets/profile-universe.gif" width="100%" alt="StarLord — Cedar & Stone nature banner with gently falling leaves"/>
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/cedar-grove-motion.webp">
+  <img src="./assets/cedar-grove.webp" width="100%" alt="StarLord, student developer in Hyderabad. Cedar &amp; Stone forest at dawn.">
+</picture>
 
 <p align="center">
-<a href="#about"><img src="./assets/nav-about.svg" width="22%" alt="01 About section navigation"/></a> <a href="#selected-work"><img src="./assets/nav-selected-work.svg" width="22%" alt="02 Work section navigation"/></a> <a href="#toolkit"><img src="./assets/nav-toolkit.svg" width="22%" alt="03 Toolkit section navigation"/></a> <a href="#snapshot"><img src="./assets/nav-snapshot.svg" width="22%" alt="04 Snapshot section navigation"/></a>
+<a href="#about"><img src="./assets/nav-about.svg" width="22%" alt="About section navigation"/></a> <a href="#selected-work"><img src="./assets/nav-selected-work.svg" width="22%" alt="Work section navigation"/></a> <a href="#toolkit"><img src="./assets/nav-toolkit.svg" width="22%" alt="Toolkit section navigation"/></a> <a href="#snapshot"><img src="./assets/nav-snapshot.svg" width="22%" alt="Snapshot section navigation"/></a>
 </p>
 
 <a id="about"></a>

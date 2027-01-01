@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56">
-<rect x="0.75" y="0.75" width="258.5" height="54.5" rx="12" fill="#14241C" stroke="#6F8F72" stroke-opacity=".4"/>
-<rect x="0.75" y="14" width="4" height="28" rx="2" fill="#7FA88A"/>
-<text x="20" y="24" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8" fill="#7FA88A">04</text>
-<text x="20" y="42" font-family="Georgia,serif" font-size="16" fill="#F1EBDD">Snapshot</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="46" viewBox="0 0 220 46">
+<defs><linearGradient id="panel"><stop stop-color="#142218"/><stop offset="1" stop-color="#0D1711"/></linearGradient></defs>
+<rect x="0.75" y="0.75" width="218.5" height="44.5" rx="9" fill="url(#panel)" stroke="#A3B99D" stroke-opacity=".42"/>
+<path d="M25 30C25 19 30 15 40 14C39 23 35 29 25 30ZM24 33L34 21" fill="none" stroke="#A3B99D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="30" font-family="Georgia,serif" font-size="21" fill="#F1EBDD">Snapshot</text>
+<path d="M185 23H198M193 18L198 23L193 28" fill="none" stroke="#A3B99D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

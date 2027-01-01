@@ -20,11 +20,14 @@ class ReadmeParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.images: list[dict[str, str]] = []
         self.links: list[str] = []
+        self.sources: list[dict[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
         if tag.lower() == "img":
             self.images.append(values)
+        elif tag.lower() == "source":
+            self.sources.append(values)
         elif tag.lower() == "a" and values.get("href"):
             self.links.append(values["href"])
 
@@ -39,9 +42,6 @@ if not README.is_file():
 if not DATA.is_file():
     fail("assets/solar-data.json is missing.")
 
-if not (ROOT / "assets" / "profile-universe.svg").is_file():
-    fail("The static SVG hero fallback is missing.")
-
 readme = README.read_text(encoding="utf-8")
 parser = ReadmeParser()
 parser.feed(readme)
@@ -49,6 +49,25 @@ parser.close()
 
 if not parser.images:
     fail("No images were found in README.md.")
+hero_path = ROOT / "assets" / "cedar-grove.webp"
+motion_path = ROOT / "assets" / "cedar-grove-motion.webp"
+if not hero_path.is_file() or not motion_path.is_file():
+    fail("The cedar grove still or animation is missing.")
+if not any(
+    source.get("srcset") == "./assets/cedar-grove-motion.webp"
+    and source.get("media") == "(prefers-reduced-motion: no-preference)"
+    for source in parser.sources
+):
+    fail("The cedar grove animation must respect reduced motion.")
+with Image.open(hero_path) as still, Image.open(motion_path) as motion:
+    if still.is_animated or still.size != motion.size:
+        fail("The forest banner and static fallback must have the same dimensions.")
+    if not motion.is_animated or motion.n_frames < 20 or motion.info.get("loop") != 0:
+        fail("Expected a looping forest animation.")
+    first_frame = motion.convert("RGB").tobytes()
+    motion.seek(motion.n_frames // 2)
+    if first_frame == motion.convert("RGB").tobytes():
+        fail("The forest animation has identical beginning and midpoint frames.")
 
 if "Venkata Nagarjuna Babu Chitturi" not in readme:
     fail("The personal introduction section is missing or incomplete.")
@@ -168,7 +187,7 @@ if (
     fail("The README featured/public project counts do not match solar-data.json.")
 
 required_assets = {
-    "./assets/profile-universe.gif",
+    "./assets/cedar-grove.webp",
     "./assets/profile-metrics.svg",
     "./assets/tech-stack-v2.svg",
     "./assets/about-header.svg",

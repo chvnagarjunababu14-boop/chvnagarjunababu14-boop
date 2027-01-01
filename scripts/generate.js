@@ -120,18 +120,19 @@ const moreWorkBlock=moreWork.length
 
 // Nav
 const navItems=[
- {id:'about',number:'01',label:'About',color:'#C58E6A'},
- {id:'selected-work',number:'02',label:'Work',color:'#91B8A8'},
- {id:'toolkit',number:'03',label:'Toolkit',color:'#D7BD78'},
- {id:'snapshot',number:'04',label:'Snapshot',color:'#7FA88A'}
+ {id:'about',label:'About',color:'#D3A273'},
+ {id:'selected-work',label:'Work',color:'#A9BB92'},
+ {id:'toolkit',label:'Toolkit',color:'#DCC088'},
+ {id:'snapshot',label:'Snapshot',color:'#A3B99D'}
 ];
-const navSvgs=navItems.map(item=>({...item,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56">
-<rect x="0.75" y="0.75" width="258.5" height="54.5" rx="12" fill="#14241C" stroke="#6F8F72" stroke-opacity=".4"/>
-<rect x="0.75" y="14" width="4" height="28" rx="2" fill="${item.color}"/>
-<text x="20" y="24" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8" fill="${item.color}">${item.number}</text>
-<text x="20" y="42" font-family="Georgia,serif" font-size="16" fill="#F1EBDD">${item.label}</text>
+const navSvgs=navItems.map(item=>({...item,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="46" viewBox="0 0 220 46">
+<defs><linearGradient id="panel"><stop stop-color="#142218"/><stop offset="1" stop-color="#0D1711"/></linearGradient></defs>
+<rect x="0.75" y="0.75" width="218.5" height="44.5" rx="9" fill="url(#panel)" stroke="${item.color}" stroke-opacity=".42"/>
+<path d="M25 30C25 19 30 15 40 14C39 23 35 29 25 30ZM24 33L34 21" fill="none" stroke="${item.color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="30" font-family="Georgia,serif" font-size="21" fill="#F1EBDD">${item.label}</text>
+<path d="M185 23H198M193 18L198 23L193 28" fill="none" stroke="${item.color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`}));
-const navCards=navSvgs.map(item=>`<a href="#${item.id}"><img src="./assets/nav-${item.id}.svg" width="22%" alt="${item.number} ${item.label} section navigation"/></a>`).join(' ');
+const navCards=navSvgs.map(item=>`<a href="#${item.id}"><img src="./assets/nav-${item.id}.svg" width="22%" alt="${item.label} section navigation"/></a>`).join(' ');
 
 // About
 const aboutHeader=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img">
@@ -316,7 +317,10 @@ const mapRepo=r=>({name:r.name,description:r.description,language:r.language,sta
 const readme=[
 '<div align="center">',
 '',
-'<img src="./assets/profile-universe.gif" width="100%" alt="StarLord — Cedar & Stone nature banner with gently falling leaves"/>',
+'<picture>',
+'  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/cedar-grove-motion.webp">',
+'  <img src="./assets/cedar-grove.webp" width="100%" alt="StarLord, student developer in Hyderabad. Cedar &amp; Stone forest at dawn.">',
+'</picture>',
 '',
 '<p align="center">',
 navCards,
